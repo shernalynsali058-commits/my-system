@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Elective 3 Attendance Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Mobile sidebar backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                📋
+            </div>
+
+            <h2>Elective 3</h2>
+
+            <p>Attendance System</p>
+
+        </div>
+
+
+        <nav>
+
+            <button
+                class="nav-btn active"
+                onclick="showSection('dashboard', this)"
+            >
+                🏠 Dashboard
+            </button>
+
+            <button
+                class="nav-btn"
+                onclick="showSection('students', this)"
+            >
+                👩‍🎓 Student Information
+            </button>
+
+            <button
+                class="nav-btn"
+                onclick="showSection('attendance', this)"
+            >
+                📝 Attendance
+            </button>
+
+            <button
+                class="nav-btn"
+                onclick="showSection('summary', this)"
+            >
+                📊 Attendance Summary
+            </button>
+
+            <button
+                class="nav-btn"
+                onclick="showSection('about', this)"
+            >
+                💗 About
+            </button>
+
+            <button
+                class="nav-btn logout-btn"
+                onclick="logout()"
+            >
+                🚪 Logout
+            </button>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <header>
+
+            <div class="header-left">
+                <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" onclick="toggleSidebar()">☰</button>
+                <div class="header-heading">
+                <h1 id="pageTitle">Dashboard</h1>
+
+                <p id="pageSubtitle">
+                    Elective 3 Attendance Management System
+                </p>
+                </div>
+            </div>
+
+            <div class="admin">
+                👤 Administrator
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section
+            id="dashboard"
+            class="page-section active-section"
+        >
+
+            <div class="welcome">
+
+                <div>
+
+                    <span class="welcome-label">
+                        ELECTIVE 3
+                    </span>
+
+                    <h2>
+                        Welcome to Attendance Management
+                    </h2>
+
+                    <p>
+                        Easily manage students and monitor
+                        their attendance records.
+                    </p>
+
+                </div>
+
+                <div class="welcome-icon">
+                    💗
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon pink">
+                        👩‍🎓
+                    </div>
+
+                    <div>
+                        <h3 id="totalStudents">0</h3>
+                        <p>Total Students</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        ✅
+                    </div>
+
+                    <div>
+                        <h3 id="totalPresent">0</h3>
+                        <p>Present</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon red">
+                        ❌
+                    </div>
+
+                    <div>
+                        <h3 id="totalAbsent">0</h3>
+                        <p>Absent</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        ⏰
+                    </div>
+
+                    <div>
+                        <h3 id="totalLate">0</h3>
+                        <p>Late</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="card-title">
+                    <h2>Quick Actions</h2>
+                </div>
+
+                <div class="quick-actions">
+
+                    <button
+                        onclick="showSectionById('students')"
+                    >
+                        👩‍🎓
+                        <span>Manage Students</span>
+                    </button>
+
+                    <button
+                        onclick="showSectionById('attendance')"
+                    >
+                        📝
+                        <span>Record Attendance</span>
+                    </button>
+
+                    <button
+                        onclick="showSectionById('summary')"
+                    >
+                        📊
+                        <span>View Summary</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STUDENTS ================= -->
+
+        <section
+            id="students"
+            class="page-section"
+        >
+
+            <div class="content-card">
+
+                <div class="card-title">
+
+                    <div>
+                        <h2>Student Information</h2>
+
+                        <p>
+                            Add and manage Elective 3 students.
+                        </p>
+                    </div>
+
+                    <button
+                        class="print-btn"
+                        onclick="printStudents()"
+                    >
+                        🖨️ Print
+                    </button>
+
+                </div>
+
+
+                <form
+                    id="studentForm"
+                    class="system-form"
+                >
+
+                    <div class="form-grid">
+
+                        <div class="input-group">
+
+                            <label>Student ID</label>
+
+                            <input
+                                type="text"
+                                id="studentId"
+                                placeholder="Enter Student ID"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Full Name</label>
+
+                            <input
+                                type="text"
+                                id="studentName"
+                                placeholder="Enter full name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Course</label>
+
+                            <input
+                                type="text"
+                                id="studentCourse"
+                                placeholder="Example: BSIT"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Year Level</label>
+
+                            <select id="studentYear" required>
+
+                                <option value="">
+                                    Select Year
+                                </option>
+
+                                <option>1st Year</option>
+                                <option>2nd Year</option>
+                                <option>3rd Year</option>
+                                <option>4th Year</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        ＋ Add Student
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="card-title">
+
+                    <h2>Student List</h2>
+
+                    <input
+                        type="text"
+                        id="studentSearch"
+                        class="search"
+                        placeholder="🔍 Search student..."
+                        onkeyup="searchStudents()"
+                    >
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="studentTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ATTENDANCE ================= -->
+
+        <section
+            id="attendance"
+            class="page-section"
+        >
+
+            <div class="content-card">
+
+                <div class="card-title">
+
+                    <div>
+                        <h2>Attendance Management</h2>
+
+                        <p>
+                            Record student attendance.
+                        </p>
+                    </div>
+
+                    <button
+                        class="print-btn"
+                        onclick="printAttendance()"
+                    >
+                        🖨️ Print
+                    </button>
+
+                </div>
+
+
+                <form
+                    id="attendanceForm"
+                    class="system-form"
+                >
+
+                    <div class="form-grid">
+
+                        <div class="input-group">
+
+                            <label>Student</label>
+
+                            <select
+                                id="attendanceStudent"
+                                required
+                            >
+                                <option value="">
+                                    Select Student
+                                </option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Date</label>
+
+                            <input
+                                type="date"
+                                id="attendanceDate"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Status</label>
+
+                            <select
+                                id="attendanceStatus"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Status
+                                </option>
+
+                                <option value="Present">
+                                    Present
+                                </option>
+
+                                <option value="Absent">
+                                    Absent
+                                </option>
+
+                                <option value="Late">
+                                    Late
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        ✓ Save Attendance
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="card-title">
+
+                    <h2>Attendance Records</h2>
+
+                    <input
+                        type="text"
+                        id="attendanceSearch"
+                        class="search"
+                        placeholder="🔍 Search..."
+                        onkeyup="searchAttendance()"
+                    >
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="attendanceTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SUMMARY ================= -->
+
+        <section
+            id="summary"
+            class="page-section"
+        >
+
+            <div class="content-card">
+
+                <div class="card-title">
+
+                    <div>
+                        <h2>Attendance Summary</h2>
+
+                        <p>
+                            Overview of student attendance.
+                        </p>
+                    </div>
+
+                    <button
+                        class="print-btn"
+                        onclick="printSummary()"
+                    >
+                        🖨️ Print
+                    </button>
+
+                </div>
+
+
+                <div class="summary-boxes">
+
+                    <div class="summary-box">
+                        <strong id="summaryPresent">0</strong>
+                        <span>Present</span>
+                    </div>
+
+                    <div class="summary-box">
+                        <strong id="summaryAbsent">0</strong>
+                        <span>Absent</span>
+                    </div>
+
+                    <div class="summary-box">
+                        <strong id="summaryLate">0</strong>
+                        <span>Late</span>
+                    </div>
+
+                    <div class="summary-box">
+                        <strong id="summaryTotal">0</strong>
+                        <span>Total Records</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="card-title">
+
+                    <h2>Detailed Attendance</h2>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                                <th>Late</th>
+                                <th>Total</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="summaryTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        <section
+            id="about"
+            class="page-section"
+        >
+
+            <div class="content-card about">
+
+                <div class="about-icon">
+                    💗
+                </div>
+
+                <h2>
+                    Elective 3 Attendance Management System
+                </h2>
+
+                <p>
+                    This system is designed to help manage
+                    student attendance in Elective 3.
+                    It provides an organized way to record,
+                    monitor, search, and print attendance
+                    information.
+                </p>
+
+
+                <div class="features">
+
+                    <h3>System Features</h3>
+
+                    <ul>
+                        <li>Student Information Management</li>
+                        <li>Attendance Recording</li>
+                        <li>Present, Absent and Late Status</li>
+                        <li>Attendance Search</li>
+                        <li>Attendance Summary</li>
+                        <li>Print Attendance Records</li>
+                        <li>Local Storage</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            Elective 3 Attendance Management System © 2026
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
